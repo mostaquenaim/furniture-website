@@ -1485,6 +1485,8 @@ export class ProductService {
   // written. Also exposed to admins as a manual "sync prices" action.
   @Cron(CronExpression.EVERY_MINUTE, { name: 'sync-product-prices' })
   async syncAllProductPricesJob() {
+    if (process.env.DISABLE_PRICE_SYNC === 'true') return;
+
     try {
       await this.syncAllProductPrices();
     } catch (err) {
